@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""v0.3.2 갱신용 Codex CLI(gpt-5.6-sol) 작업 (논문1-1, 261222, DATA-4468). 입력은 v032_build_judging.py 가 만든다.
+"""v0.3.2 갱신용 Codex CLI(gpt-5.6-sol) 작업 (논문1-1, 261222). 입력은 v032_build_judging.py 가 만든다.
 
   corr   Whisper Exp 0 답 재채점. 지시문은 exp0_judge.py 와 같다
   corr2  바뀐 29문항의 코퍼스 없음·다른 도메인, 전문가 문항의 Whisper Exp 2 재채점(같은 지시문)

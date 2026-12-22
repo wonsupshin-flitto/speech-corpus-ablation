@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exp 0 재측정 채점: 배치 만들기, Codex 채점, 검사 (논문1-1, 261221, DATA-4468).
+"""Exp 0 재측정 채점: 배치 만들기, Codex 채점, 검사 (논문1-1, 261221).
 
 29문항 × 6모델 × 6묶음(저장된 네 조건 + 새 Exp 0 + 다시 생성한 옛 Exp 0) = 1,044개를 같은 자리에서 채점한다.
 지침은 260828_rag_expand/JUDGE_INSTRUCTIONS.md. 입력은 {jid, question, gold, answer} 뿐이고 jid 는 난수 순서 번호다.

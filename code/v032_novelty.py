@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""신규성 수치를 새 Exp 0 으로 낸다 (논문1-1, 261222, DATA-4468). numbers.json 의 "novelty" 를 채운다.
+"""신규성 수치를 새 Exp 0 으로 낸다 (논문1-1, 261222). numbers.json 의 "novelty" 를 채운다.
 
 새 Exp 0 = 옛 Exp 0 의 판정 + 되돌린 152쌍. 그중 104쌍은 (질문, 답)이 이미 채점된 쌍과 글자까지 같아 그 판정을 쓰고,
 48쌍은 새로 채점했다(v032_build_judging.py, v032_codex.py). 판정 규칙은 aggregate_novelty_cross / session_extra 와 같다:

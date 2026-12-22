@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""사실 추적을 163문항·새 Exp 0 으로 낸다 (논문1-1, 261222, DATA-4468). numbers.json 의 "facts" 를 채운다.
+"""사실 추적을 163문항·새 Exp 0 으로 낸다 (논문1-1, 261222). numbers.json 의 "facts" 를 채운다.
 
 핵심 사실: 115문항 317개(261029) + 48문항 112개(261221_excluded48_facts) = 429개.
 판정자: claude-sonnet-5-5 서브에이전트 + gpt-5.6-sol. 규칙은 evidence_decomp.py 와 같다(기본은 둘 중 하나가 찾으면 있음).

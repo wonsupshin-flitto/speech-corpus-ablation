@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""새 Exp 0 의 검색 결과와 생성 입력을 만든다 (논문1-1, 261221, DATA-4468). 설계: .claude/progress/261221_p1prime_exp0_rebuild/design.md
+"""새 Exp 0 의 검색 결과와 생성 입력을 만든다 (논문1-1, 261221).
 
 새 Exp 0 = 기존 + 되돌린 152쌍. 유사도는 기존 상위 4개(retrieval_top.json)와 되돌린 쌍의 값을 합쳐 다시 정렬한다.
 입력 문구는 gen_rag_ablation.py 와 같다. 재현 확인용으로 옛 Exp 0 입력도 함께 낸다.
