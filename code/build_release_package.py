@@ -31,7 +31,7 @@ import shutil
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-P11 = ROOT / "paper_works/1-1.speech_corpus_rag"
+P11 = ROOT / "paper_works/1′speech_corpus_rag"
 REP = P11 / "report"
 OUT = P11 / "release_package"
 

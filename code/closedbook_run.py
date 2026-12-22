@@ -19,8 +19,8 @@ E3 는 `claude-sonnet-5` 하나만 응시시켰고, 그 답을 `gpt-5.6-sol` 이
 
 사용:
     python scripts/rag/closedbook_run.py \
-      --batch-dir paper_works/1-1.speech_corpus_rag/report/260827_novelty_closedbook/batches \
-      --out-dir   paper_works/1-1.speech_corpus_rag/report/260906_novelty_cross/closedbook_sol \
+      --batch-dir paper_works/1′speech_corpus_rag/report/260827_novelty_closedbook/batches \
+      --out-dir   paper_works/1′speech_corpus_rag/report/260906_novelty_cross/closedbook_sol \
       --model openai/gpt-5.6-sol
 """
 from __future__ import annotations

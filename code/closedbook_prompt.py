@@ -23,7 +23,7 @@ import json
 import os
 import sys
 
-RUN = ("paper_works/1-1.speech_corpus_rag/"
+RUN = ("paper_works/1′speech_corpus_rag/"
        "report/260827_novelty_closedbook")
 
 TMPL = """폐쇄형(closed-book) 질의응답 작업입니다.

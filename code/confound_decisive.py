@@ -34,7 +34,7 @@ from collections import defaultdict
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from statlib import paired_t
 
-RUN = "paper_works/1-1.speech_corpus_rag/report/260827_rag_ablation"
+RUN = "paper_works/1′speech_corpus_rag/report/260827_rag_ablation"
 CORPUS = "paper_works/1.expert_qa/data/training/main"
 QF = "paper_works/1.expert_qa/report/260723_format_mismatch/release/endpoint_qa_43.jsonl"
 SC = {"correct": 1.0, "partial": 0.5, "incorrect": 0.0}

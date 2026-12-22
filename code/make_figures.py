@@ -17,6 +17,9 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 plt.rcParams.update({
+    # ACL 형식 검사기가 Type 3 폰트를 잡는다. 42 = TrueType.
+    "pdf.fonttype": 42,
+    "ps.fonttype": 42,
     "font.family": "serif",
     "font.serif": ["Times New Roman", "DejaVu Serif"],
     "font.size": 9,
@@ -26,10 +29,10 @@ plt.rcParams.update({
     "legend.frameon": False,
 })
 
-import os, sys
+import json, os, sys
 # 대상 버전을 인자로 받는다. 기본은 최신 작업본.
 VER = sys.argv[1] if len(sys.argv) > 1 else "v0.8"
-OUT = f"paper_works/1-1.speech_corpus_rag/manuscript/draft/{VER}/figs"
+OUT = f"paper_works/1′speech_corpus_rag/manuscript/draft/{VER}/figs"
 os.makedirs(OUT, exist_ok=True)
 CONDS = ["Exp 0", "Exp 1-1", "Exp 1-2", "Exp 2"]
 X = [0, 1, 2, 3]
@@ -39,11 +42,15 @@ QUALITY = {                       # 1-5 척도. 채점원 둘.
     "4 LLM judges":    [3.805, 3.895, 3.840, 3.990],
     "6 human experts": [3.359, 3.464, 3.459, 3.579],
 }   # 프론티어 둘은 4 LLM 의 부분집합이라 별개 채점원이 아니다 (부록의 강건성 확인)
-RETRIEVAL = [0.767, 0.706, 0.785, 0.748]          # 정확도 (중립 115문항, 2-judge)
-RETRIEVAL_CI = [0.018, 0.019, 0.017, 0.019]        # 셀 단위 95% 반폭 근사
-# 교차 설계(260906): 두 프론티어 모델이 서로를 채점. 엄격 기준(둘 다 못 맞힘).
-NOVELTY = [35.6, 36.1, 36.9, 36.5]                 # %
-NOVELTY_CI = [1.8, 1.8, 1.8, 1.9]
+# 오른쪽 패널: Exp 0 대비 % 변화와 세션 재추출 95% 구간 (scripts/rag/session_extra.py)
+CHANGE = json.load(open("paper_works/1′speech_corpus_rag/report/261221_session_level_reanalysis/session_extra.json",
+                        encoding="utf-8"))["fig1"]
+RET = [0.231, 0.100, 0.767, 0.706, 0.785, 0.748]   # 그림 3: 코퍼스 없음, 다른 도메인, Exp 0, 1-1, 1-2, 2 (115문항)
+# v0.3.2 부터: 새 Exp 0·163문항 수치(scripts/rag/v032_numbers.py, v032_novelty.py)를 환경변수로 받는다
+if os.environ.get("FIG_NUMBERS"):
+    _d = json.load(open(os.environ["FIG_NUMBERS"], encoding="utf-8"))
+    CHANGE = _d["fig1"]
+    RET = [_d["means163"][k] for k in ("base", "mismatched", "exp0", "exp1_1", "exp1_2", "exp2")]
 
 
 def fig1():
@@ -57,26 +64,23 @@ def fig1():
         ax.plot(X, [x - v[0] for x in v], marker=m, ms=5, lw=1.5, label=name)
     ax.axhline(0, color="0.7", lw=0.6, zorder=0)
     ax.set_xticks(X); ax.set_xticklabels(CONDS)
-    ax.set_ylabel("change from Exp 0\n(1--5 scale)")
+    ax.set_ylabel("change from Exp 0\n(1–5 scale)")
     ax.set_title("Corpus quality", fontsize=10, pad=4)
     ax.legend(fontsize=8, loc="upper left")
     ax.set_ylim(-0.06, 0.30)
 
     # 오른쪽: downstream. 두 지표를 각자 Exp 0 기준 % 변화로 겹쳐 본다.
     ax = axes[1]
-    r0, n0 = RETRIEVAL[0], NOVELTY[0]
-    ax.errorbar(X, [(x - r0) / r0 * 100 for x in RETRIEVAL],
-                yerr=[c / r0 * 100 for c in RETRIEVAL_CI],
-                marker="o", ms=5, lw=1.5, capsize=3, label="Retrieval accuracy")
-    ax.errorbar(X, [(x - n0) / n0 * 100 for x in NOVELTY],
-                yerr=[c / n0 * 100 for c in NOVELTY_CI],
-                marker="s", ms=5, lw=1.5, capsize=3, label="Knowledge novelty")
+    for key, m, dx, lab in (("retrieval", "o", -0.05, "Retrieval accuracy"), ("novelty", "s", 0.05, "Knowledge novelty")):
+        v = [[0.0, 0.0, 0.0]] + [CHANGE[key][c] for c in ("exp1_1", "exp1_2", "exp2")]
+        ax.errorbar([x + dx for x in X], [e for e, _, _ in v], yerr=[[e - lo for e, lo, _ in v], [hi - e for e, _, hi in v]],
+                    marker=m, ms=5, lw=1.5, capsize=3, label=lab)
     ax.axhline(0, color="0.7", lw=0.6, zorder=0)
     ax.set_xticks(X); ax.set_xticklabels(CONDS)
-    ax.set_ylabel("change from Exp 0 (\\%)")
+    ax.set_ylabel("change from Exp 0 (%)")
     ax.set_title("Retrieval and novelty", fontsize=10, pad=4)
     ax.legend(fontsize=8, loc="upper left")
-    ax.set_ylim(-13, 13)
+    ax.set_ylim(-16, 16)
 
     for a in axes:
         a.spines[["top", "right"]].set_visible(False)
@@ -93,7 +97,7 @@ def fig3():
     # 않는다. 같은 그림에 두면 exp0(115문항, 0.767)과 나란히 놓여 실제로 없는
     # 0.055 격차로 읽힌다. 같은 33문항에서 exp0 은 0.721, whisper 는 0.712 다.
     labels = ["No corpus", "Mismatched", "Exp 0", "Exp 1-1", "Exp 1-2", "Exp 2"]
-    vals = [0.231, 0.100, 0.767, 0.706, 0.785, 0.748]
+    vals = RET
     colors = ["0.55", "0.55", "0.25", "0.25", "0.25", "0.25"]
 
     fig, ax = plt.subplots(figsize=(3.3, 2.5))
@@ -107,7 +111,7 @@ def fig3():
     ax.spines[["top", "right"]].set_visible(False)
     ax.tick_params(labelsize=7.5)
     # 네 조건이 모여 있는 띠를 표시
-    ax.axvspan(0.702, 0.768, color="0.25", alpha=0.07, zorder=0)
+    ax.axvspan(min(vals[2:]), max(vals[2:]), color="0.25", alpha=0.07, zorder=0)
     fig.tight_layout(pad=0.3)
     fig.savefig(f"{OUT}/fig3_retrieval.pdf", bbox_inches="tight")
     plt.close(fig)

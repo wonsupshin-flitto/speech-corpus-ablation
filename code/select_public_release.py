@@ -44,7 +44,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 P1 = ROOT / "paper_works/1.expert_qa"
-P11 = ROOT / "paper_works/1-1.speech_corpus_rag"
+P11 = ROOT / "paper_works/1′speech_corpus_rag"
 QFILE = P11 / "report/260828_question_expansion/endpoint_qa_163.jsonl"
 
 CONDS = ["exp0", "exp1_1", "exp1_2", "exp2"]

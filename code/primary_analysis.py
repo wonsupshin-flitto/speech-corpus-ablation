@@ -29,7 +29,7 @@ import statistics as st
 from collections import defaultdict
 from pathlib import Path
 
-R = Path("paper_works/1-1.speech_corpus_rag/report")
+R = Path("paper_works/1′speech_corpus_rag/report")
 SC = {"correct": 1.0, "partial": 0.5, "incorrect": 0.0}
 SESOI = 0.045
 THR = 0.109          # 사전 확정. 전문가 43문항 |중첩차| 80분위
@@ -117,6 +117,10 @@ def main() -> None:
     n120 = {q for q, v in qs.items() if v["origin"] == "expand120"}
     print(f"중립 통과: 전문가 {len(neutral & b43)}/{len(b43)}, "
           f"신규 {len(neutral & n120)}/{len(n120)}, 합 {len(neutral)}")
+    import os
+    if os.environ.get("DUMP_NEUTRAL"):
+        with open(os.environ["DUMP_NEUTRAL"], "w") as fh:
+            fh.write("\n".join(sorted(neutral)) + "\n")
 
     def collect(run: str, scores: list[str]):
         cmap = json.loads((R / run / "judge_inputs/correctness_map.json")

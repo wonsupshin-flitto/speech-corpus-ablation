@@ -19,8 +19,8 @@ from collections import defaultdict
 
 CONDS = ["exp0", "exp1_1", "exp1_2", "exp2"]
 SC = {"correct": 1.0, "partial": 0.5, "incorrect": 0.0}
-R1 = "paper_works/1-1.speech_corpus_rag/report/260827_rag_ablation"
-R3 = "paper_works/1-1.speech_corpus_rag/report/260827_novelty_closedbook"
+R1 = "paper_works/1′speech_corpus_rag/report/260827_rag_ablation"
+R3 = "paper_works/1′speech_corpus_rag/report/260827_novelty_closedbook"
 CORPUS = "paper_works/1.expert_qa/data/training/main"
 
 # 논문1 측정 (코퍼스 품질). 도메인 평균.

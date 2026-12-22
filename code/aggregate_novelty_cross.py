@@ -59,6 +59,22 @@ def load_scores(path_glob: str) -> dict:
     return out
 
 
+def bootstrap_diff(cur, base, nboot=10000, seed=777):
+    """두 독립 표본 평균차의 백분위 부트스트랩. 쌍 집합이 겹치지 않을 때 쓴다."""
+    import random as _r
+    rnd = _r.Random(seed)
+    A = [1.0 if x else 0.0 for x in base]
+    B = [1.0 if x else 0.0 for x in cur]
+    m = sum(B) / len(B) - sum(A) / len(A)
+    out = []
+    for _ in range(nboot):
+        sa = [A[rnd.randrange(len(A))] for _ in A]
+        sb = [B[rnd.randrange(len(B))] for _ in B]
+        out.append(sum(sb) / len(sb) - sum(sa) / len(sa))
+    out.sort()
+    return m, out[int(0.025 * nboot)], out[int(0.975 * nboot)]
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--old", required=True, help="260827 실행 디렉토리")
@@ -131,10 +147,11 @@ def main() -> None:
             if c not in summary:
                 continue
             cur = summary[c][fld]
-            # 두 조건은 같은 질문 집합을 쓰므로 항목별 차이를 재표집한다.
-            diffs = [(1.0 if a else 0.0) - (1.0 if b else 0.0)
-                     for a, b in zip(cur, base)]
-            m, lo, hi = bootstrap(diffs, nboot=NBOOT, seed=SEED)
+            # 두 조건의 쌍 집합은 겹치지 않는다(Phase 0 이 켜지면 질문이 통째로
+            # 바뀌고, Phase 2 도 일부를 버린다). 위치로 zip 하면 서로 다른 질문을
+            # 짝지어 대비가 왜곡되고 긴 쪽이 잘린다. `app:stats` 가 disjoint 쌍에
+            # 대해 선언한 대로 **두 독립 평균의 차**를 재표집한다.
+            m, lo, hi = bootstrap_diff(cur, base, nboot=NBOOT, seed=SEED)
             print(f"    {c:<8} {m*100:+6.1f}pp  [{lo*100:+.1f}, {hi*100:+.1f}]")
 
     out = {c: {k: v for k, v in d.items() if not k.startswith("_")}

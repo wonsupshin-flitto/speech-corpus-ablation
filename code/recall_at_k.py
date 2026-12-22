@@ -68,6 +68,8 @@ def main() -> None:
                     default="exp0,exp1_1,exp1_2,exp2,"
                             "whisper_medium_exp0,whisper_medium_exp2")
     ap.add_argument("--device", default="cuda")
+    ap.add_argument("--dump-top", action="store_true",
+                    help="질문별 top-(k+1) 코퍼스 인덱스·유사도를 결과에 함께 저장")
     args = ap.parse_args()
 
     from sentence_transformers import SentenceTransformer
@@ -111,12 +113,18 @@ def main() -> None:
                     if o and si in o:
                         rank = r + 1
                         break
-                results[key].append({
+                rec = {
                     "qid": qs[i]["id"], "si_seq": si,
                     "hit_at_k": bool(rank is not None and rank <= args.k),
                     "hit_at_1": bool(rank == 1),
                     "rank": rank if rank is not None else args.k + 1,
-                })
+                }
+                # 사실 단위 분해(261029)용: 생성 때 본 top-k 를 복원하려고 순위 k+1 까지 남긴다.
+                # k 위와 k+1 위의 유사도 차가 근접 동률 점검에 쓰인다.
+                if args.dump_top:
+                    rec["top_idx"] = [int(j) for j in top[:args.k + 1]]
+                    rec["top_sim"] = [float(sims[j]) for j in top[:args.k + 1]]
+                results[key].append(rec)
             print(f"  {key:28} 코퍼스 {len(corpus):>5}  미매핑 {unmapped:>3}  "
                   f"질문 {len(idxs):>3}")
 

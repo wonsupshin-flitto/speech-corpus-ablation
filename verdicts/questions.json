@@ -1,0 +1,980 @@
+{
+ "10805_n1": {
+  "domain": "finance",
+  "session": "10805",
+  "origin": "model",
+  "gap": 0.06060606060606061
+ },
+ "10805_n2": {
+  "domain": "finance",
+  "session": "10805",
+  "origin": "model",
+  "gap": 0.04255319148936165
+ },
+ "10805_n3": {
+  "domain": "finance",
+  "session": "10805",
+  "origin": "model",
+  "gap": 0.010471204188481676
+ },
+ "15503_n1": {
+  "domain": "finance",
+  "session": "15503",
+  "origin": "model",
+  "gap": -0.011235955056179775
+ },
+ "15503_n2": {
+  "domain": "finance",
+  "session": "15503",
+  "origin": "model",
+  "gap": 0.030000000000000027
+ },
+ "15503_n3": {
+  "domain": "finance",
+  "session": "15503",
+  "origin": "model",
+  "gap": -0.0747663551401869
+ },
+ "18042_n1": {
+  "domain": "finance",
+  "session": "18042",
+  "origin": "model",
+  "gap": 0.0340909090909091
+ },
+ "18042_n2": {
+  "domain": "finance",
+  "session": "18042",
+  "origin": "model",
+  "gap": 0.08163265306122447
+ },
+ "18042_n3": {
+  "domain": "finance",
+  "session": "18042",
+  "origin": "model",
+  "gap": 0.26356589147286824
+ },
+ "18257_n1": {
+  "domain": "medical",
+  "session": "18257",
+  "origin": "model",
+  "gap": 0.03614457831325302
+ },
+ "18257_n2": {
+  "domain": "medical",
+  "session": "18257",
+  "origin": "model",
+  "gap": -0.028169014084507005
+ },
+ "18257_n3": {
+  "domain": "medical",
+  "session": "18257",
+  "origin": "model",
+  "gap": -0.04587155963302747
+ },
+ "18465_n1": {
+  "domain": "medical",
+  "session": "18465",
+  "origin": "model",
+  "gap": 0.009523809523809545
+ },
+ "18465_n2": {
+  "domain": "medical",
+  "session": "18465",
+  "origin": "model",
+  "gap": 0.06944444444444448
+ },
+ "18465_n3": {
+  "domain": "medical",
+  "session": "18465",
+  "origin": "model",
+  "gap": 0.09219858156028365
+ },
+ "18502_n1": {
+  "domain": "medical",
+  "session": "18502",
+  "origin": "model",
+  "gap": 0.0
+ },
+ "18502_n2": {
+  "domain": "medical",
+  "session": "18502",
+  "origin": "model",
+  "gap": 0.16260162601626016
+ },
+ "18502_n3": {
+  "domain": "medical",
+  "session": "18502",
+  "origin": "model",
+  "gap": 0.16949152542372883
+ },
+ "18506_n1": {
+  "domain": "medical",
+  "session": "18506",
+  "origin": "model",
+  "gap": -0.03252032520325204
+ },
+ "18506_n2": {
+  "domain": "medical",
+  "session": "18506",
+  "origin": "model",
+  "gap": -0.13999999999999999
+ },
+ "18506_n3": {
+  "domain": "medical",
+  "session": "18506",
+  "origin": "model",
+  "gap": 0.14150943396226412
+ },
+ "18604_n1": {
+  "domain": "medical",
+  "session": "18604",
+  "origin": "model",
+  "gap": -0.16190476190476194
+ },
+ "18604_n2": {
+  "domain": "medical",
+  "session": "18604",
+  "origin": "model",
+  "gap": -0.062499999999999944
+ },
+ "18604_n3": {
+  "domain": "medical",
+  "session": "18604",
+  "origin": "model",
+  "gap": 0.005494505494505475
+ },
+ "18681_n1": {
+  "domain": "finance",
+  "session": "18681",
+  "origin": "model",
+  "gap": -0.45454545454545453
+ },
+ "18681_n2": {
+  "domain": "finance",
+  "session": "18681",
+  "origin": "model",
+  "gap": 0.08974358974358976
+ },
+ "18681_n3": {
+  "domain": "finance",
+  "session": "18681",
+  "origin": "model",
+  "gap": -0.07246376811594213
+ },
+ "18897_n1": {
+  "domain": "finance",
+  "session": "18897",
+  "origin": "model",
+  "gap": -0.05555555555555558
+ },
+ "18897_n2": {
+  "domain": "finance",
+  "session": "18897",
+  "origin": "model",
+  "gap": -0.0378787878787879
+ },
+ "18897_n3": {
+  "domain": "finance",
+  "session": "18897",
+  "origin": "model",
+  "gap": 0.20125786163522014
+ },
+ "18958_n1": {
+  "domain": "finance",
+  "session": "18958",
+  "origin": "model",
+  "gap": -0.10204081632653061
+ },
+ "18958_n2": {
+  "domain": "finance",
+  "session": "18958",
+  "origin": "model",
+  "gap": -0.03846153846153849
+ },
+ "18958_n3": {
+  "domain": "finance",
+  "session": "18958",
+  "origin": "model",
+  "gap": -0.12408759124087587
+ },
+ "19017_n1": {
+  "domain": "finance",
+  "session": "19017",
+  "origin": "model",
+  "gap": -0.10416666666666663
+ },
+ "19017_n2": {
+  "domain": "finance",
+  "session": "19017",
+  "origin": "model",
+  "gap": -0.07299270072992697
+ },
+ "19017_n3": {
+  "domain": "finance",
+  "session": "19017",
+  "origin": "model",
+  "gap": -0.20547945205479454
+ },
+ "19128_n1": {
+  "domain": "finance",
+  "session": "19128",
+  "origin": "model",
+  "gap": -0.07594936708860761
+ },
+ "19128_n2": {
+  "domain": "finance",
+  "session": "19128",
+  "origin": "model",
+  "gap": 0.16574585635359118
+ },
+ "19128_n3": {
+  "domain": "finance",
+  "session": "19128",
+  "origin": "model",
+  "gap": -0.23157894736842105
+ },
+ "19417_n1": {
+  "domain": "finance",
+  "session": "19417",
+  "origin": "model",
+  "gap": 0.24999999999999997
+ },
+ "19417_n2": {
+  "domain": "finance",
+  "session": "19417",
+  "origin": "model",
+  "gap": 0.03496503496503495
+ },
+ "19417_n3": {
+  "domain": "finance",
+  "session": "19417",
+  "origin": "model",
+  "gap": 0.09174311926605505
+ },
+ "19510_n1": {
+  "domain": "medical",
+  "session": "19510",
+  "origin": "model",
+  "gap": -0.2142857142857143
+ },
+ "19510_n2": {
+  "domain": "medical",
+  "session": "19510",
+  "origin": "model",
+  "gap": -0.22007722007722008
+ },
+ "19510_n3": {
+  "domain": "medical",
+  "session": "19510",
+  "origin": "model",
+  "gap": 0.03305785123966942
+ },
+ "19548_n1": {
+  "domain": "medical",
+  "session": "19548",
+  "origin": "model",
+  "gap": -0.16528925619834706
+ },
+ "19548_n2": {
+  "domain": "medical",
+  "session": "19548",
+  "origin": "model",
+  "gap": 0.03623188405797101
+ },
+ "19548_n3": {
+  "domain": "medical",
+  "session": "19548",
+  "origin": "model",
+  "gap": 0.11428571428571427
+ },
+ "19604_n1": {
+  "domain": "medical",
+  "session": "19604",
+  "origin": "model",
+  "gap": 0.12631578947368421
+ },
+ "19604_n2": {
+  "domain": "medical",
+  "session": "19604",
+  "origin": "model",
+  "gap": -0.08749999999999997
+ },
+ "19604_n3": {
+  "domain": "medical",
+  "session": "19604",
+  "origin": "model",
+  "gap": -0.01342281879194629
+ },
+ "19696_n1": {
+  "domain": "finance",
+  "session": "19696",
+  "origin": "model",
+  "gap": 0.007575757575757569
+ },
+ "19696_n2": {
+  "domain": "finance",
+  "session": "19696",
+  "origin": "model",
+  "gap": -0.044444444444444425
+ },
+ "19696_n3": {
+  "domain": "finance",
+  "session": "19696",
+  "origin": "model",
+  "gap": -0.09139784946236557
+ },
+ "19706_n1": {
+  "domain": "finance",
+  "session": "19706",
+  "origin": "model",
+  "gap": 0.0
+ },
+ "19706_n2": {
+  "domain": "finance",
+  "session": "19706",
+  "origin": "model",
+  "gap": 0.005847953216374269
+ },
+ "19706_n3": {
+  "domain": "finance",
+  "session": "19706",
+  "origin": "model",
+  "gap": 0.0671140939597315
+ },
+ "19791_n1": {
+  "domain": "medical",
+  "session": "19791",
+  "origin": "model",
+  "gap": 0.04040404040404033
+ },
+ "19791_n2": {
+  "domain": "medical",
+  "session": "19791",
+  "origin": "model",
+  "gap": -0.009090909090909094
+ },
+ "19791_n3": {
+  "domain": "medical",
+  "session": "19791",
+  "origin": "model",
+  "gap": 0.03921568627450983
+ },
+ "19793_n1": {
+  "domain": "medical",
+  "session": "19793",
+  "origin": "model",
+  "gap": -0.04444444444444445
+ },
+ "19793_n2": {
+  "domain": "medical",
+  "session": "19793",
+  "origin": "model",
+  "gap": 0.16969696969696968
+ },
+ "19793_n3": {
+  "domain": "medical",
+  "session": "19793",
+  "origin": "model",
+  "gap": 0.07051282051282048
+ },
+ "19814_n1": {
+  "domain": "medical",
+  "session": "19814",
+  "origin": "model",
+  "gap": -0.3676470588235294
+ },
+ "19814_n2": {
+  "domain": "medical",
+  "session": "19814",
+  "origin": "model",
+  "gap": -0.05504587155963303
+ },
+ "19814_n3": {
+  "domain": "medical",
+  "session": "19814",
+  "origin": "model",
+  "gap": 0.05691056910569103
+ },
+ "19899_n1": {
+  "domain": "finance",
+  "session": "19899",
+  "origin": "model",
+  "gap": -0.07692307692307693
+ },
+ "19899_n2": {
+  "domain": "finance",
+  "session": "19899",
+  "origin": "model",
+  "gap": 0.08620689655172414
+ },
+ "19899_n3": {
+  "domain": "finance",
+  "session": "19899",
+  "origin": "model",
+  "gap": 0.2597402597402597
+ },
+ "19905_n1": {
+  "domain": "medical",
+  "session": "19905",
+  "origin": "model",
+  "gap": -0.03199999999999992
+ },
+ "19905_n2": {
+  "domain": "medical",
+  "session": "19905",
+  "origin": "model",
+  "gap": 0.04402515723270439
+ },
+ "19905_n3": {
+  "domain": "medical",
+  "session": "19905",
+  "origin": "model",
+  "gap": 0.08139534883720928
+ },
+ "19994_n1": {
+  "domain": "medical",
+  "session": "19994",
+  "origin": "model",
+  "gap": 0.02777777777777779
+ },
+ "19994_n2": {
+  "domain": "medical",
+  "session": "19994",
+  "origin": "model",
+  "gap": -0.006756756756756743
+ },
+ "19994_n3": {
+  "domain": "medical",
+  "session": "19994",
+  "origin": "model",
+  "gap": -0.10674157303370785
+ },
+ "20050_n1": {
+  "domain": "medical",
+  "session": "20050",
+  "origin": "model",
+  "gap": -0.11486486486486486
+ },
+ "20050_n2": {
+  "domain": "medical",
+  "session": "20050",
+  "origin": "model",
+  "gap": -0.13541666666666663
+ },
+ "20050_n3": {
+  "domain": "medical",
+  "session": "20050",
+  "origin": "model",
+  "gap": -0.03750000000000003
+ },
+ "20087_n1": {
+  "domain": "finance",
+  "session": "20087",
+  "origin": "model",
+  "gap": -0.39473684210526316
+ },
+ "20087_n2": {
+  "domain": "finance",
+  "session": "20087",
+  "origin": "model",
+  "gap": -0.08108108108108109
+ },
+ "20087_n3": {
+  "domain": "finance",
+  "session": "20087",
+  "origin": "model",
+  "gap": 0.0066225165562914245
+ },
+ "20366_n1": {
+  "domain": "medical",
+  "session": "20366",
+  "origin": "model",
+  "gap": -0.017857142857142905
+ },
+ "20366_n2": {
+  "domain": "medical",
+  "session": "20366",
+  "origin": "model",
+  "gap": 0.06756756756756757
+ },
+ "20366_n3": {
+  "domain": "medical",
+  "session": "20366",
+  "origin": "model",
+  "gap": 0.11290322580645162
+ },
+ "20381_n1": {
+  "domain": "medical",
+  "session": "20381",
+  "origin": "model",
+  "gap": 0.20238095238095238
+ },
+ "20381_n2": {
+  "domain": "medical",
+  "session": "20381",
+  "origin": "model",
+  "gap": -0.21985815602836878
+ },
+ "20381_n3": {
+  "domain": "medical",
+  "session": "20381",
+  "origin": "model",
+  "gap": 0.04145077720207253
+ },
+ "20553_n1": {
+  "domain": "finance",
+  "session": "20553",
+  "origin": "model",
+  "gap": -0.021739130434782594
+ },
+ "20553_n2": {
+  "domain": "finance",
+  "session": "20553",
+  "origin": "model",
+  "gap": -0.021582733812949617
+ },
+ "20553_n3": {
+  "domain": "finance",
+  "session": "20553",
+  "origin": "model",
+  "gap": 0.08403361344537819
+ },
+ "20558_n1": {
+  "domain": "finance",
+  "session": "20558",
+  "origin": "model",
+  "gap": 0.4084507042253521
+ },
+ "20558_n2": {
+  "domain": "finance",
+  "session": "20558",
+  "origin": "model",
+  "gap": 0.13142857142857145
+ },
+ "20558_n3": {
+  "domain": "finance",
+  "session": "20558",
+  "origin": "model",
+  "gap": 0.0071942446043165575
+ },
+ "20824_n1": {
+  "domain": "medical",
+  "session": "20824",
+  "origin": "model",
+  "gap": 0.08045977011494254
+ },
+ "20824_n2": {
+  "domain": "medical",
+  "session": "20824",
+  "origin": "model",
+  "gap": 0.04504504504504503
+ },
+ "20824_n3": {
+  "domain": "medical",
+  "session": "20824",
+  "origin": "model",
+  "gap": 0.15384615384615385
+ },
+ "20840_n1": {
+  "domain": "finance",
+  "session": "20840",
+  "origin": "model",
+  "gap": 0.11940298507462685
+ },
+ "20840_n2": {
+  "domain": "finance",
+  "session": "20840",
+  "origin": "model",
+  "gap": 0.06722689075630252
+ },
+ "20840_n3": {
+  "domain": "finance",
+  "session": "20840",
+  "origin": "model",
+  "gap": 0.0703125
+ },
+ "20992_n1": {
+  "domain": "finance",
+  "session": "20992",
+  "origin": "model",
+  "gap": -0.06666666666666668
+ },
+ "20992_n2": {
+  "domain": "finance",
+  "session": "20992",
+  "origin": "model",
+  "gap": 0.12631578947368421
+ },
+ "20992_n3": {
+  "domain": "finance",
+  "session": "20992",
+  "origin": "model",
+  "gap": -0.07291666666666663
+ },
+ "21020_n1": {
+  "domain": "finance",
+  "session": "21020",
+  "origin": "model",
+  "gap": 0.10526315789473684
+ },
+ "21020_n2": {
+  "domain": "finance",
+  "session": "21020",
+  "origin": "model",
+  "gap": -0.0423728813559322
+ },
+ "21020_n3": {
+  "domain": "finance",
+  "session": "21020",
+  "origin": "model",
+  "gap": 0.01036269430051806
+ },
+ "21120_n1": {
+  "domain": "medical",
+  "session": "21120",
+  "origin": "model",
+  "gap": 0.3648648648648648
+ },
+ "21120_n2": {
+  "domain": "medical",
+  "session": "21120",
+  "origin": "model",
+  "gap": 0.07534246575342468
+ },
+ "21120_n3": {
+  "domain": "medical",
+  "session": "21120",
+  "origin": "model",
+  "gap": 0.05747126436781608
+ },
+ "21138_n1": {
+  "domain": "finance",
+  "session": "21138",
+  "origin": "model",
+  "gap": 0.022471910112359494
+ },
+ "21138_n2": {
+  "domain": "finance",
+  "session": "21138",
+  "origin": "model",
+  "gap": -0.09459459459459457
+ },
+ "21138_n3": {
+  "domain": "finance",
+  "session": "21138",
+  "origin": "model",
+  "gap": 0.1089108910891089
+ },
+ "21402_n1": {
+  "domain": "finance",
+  "session": "21402",
+  "origin": "model",
+  "gap": -0.44086021505376344
+ },
+ "21402_n2": {
+  "domain": "finance",
+  "session": "21402",
+  "origin": "model",
+  "gap": -0.006329113924050667
+ },
+ "21402_n3": {
+  "domain": "finance",
+  "session": "21402",
+  "origin": "model",
+  "gap": -0.07079646017699115
+ },
+ "7702_n1": {
+  "domain": "medical",
+  "session": "7702",
+  "origin": "model",
+  "gap": -0.02631578947368418
+ },
+ "7702_n2": {
+  "domain": "medical",
+  "session": "7702",
+  "origin": "model",
+  "gap": -0.047619047619047644
+ },
+ "7702_n3": {
+  "domain": "medical",
+  "session": "7702",
+  "origin": "model",
+  "gap": 0.009345794392523366
+ },
+ "9817_n1": {
+  "domain": "finance",
+  "session": "9817",
+  "origin": "model",
+  "gap": 0.05319148936170212
+ },
+ "9817_n2": {
+  "domain": "finance",
+  "session": "9817",
+  "origin": "model",
+  "gap": 0.01307189542483661
+ },
+ "9817_n3": {
+  "domain": "finance",
+  "session": "9817",
+  "origin": "model",
+  "gap": 0.06451612903225806
+ },
+ "fin_01": {
+  "domain": "finance",
+  "session": "9817",
+  "origin": "expert",
+  "gap": 0.011627906976744207
+ },
+ "fin_02": {
+  "domain": "finance",
+  "session": "9817",
+  "origin": "expert",
+  "gap": 0.058252427184466014
+ },
+ "fin_03": {
+  "domain": "finance",
+  "session": "9817",
+  "origin": "expert",
+  "gap": -0.06329113924050633
+ },
+ "fin_04": {
+  "domain": "finance",
+  "session": "10805",
+  "origin": "expert",
+  "gap": 0.09677419354838712
+ },
+ "fin_05": {
+  "domain": "finance",
+  "session": "10805",
+  "origin": "expert",
+  "gap": -0.011111111111111127
+ },
+ "fin_06": {
+  "domain": "finance",
+  "session": "10805",
+  "origin": "expert",
+  "gap": 0.05194805194805194
+ },
+ "fin_07": {
+  "domain": "finance",
+  "session": "15503",
+  "origin": "expert",
+  "gap": 0.0
+ },
+ "fin_08": {
+  "domain": "finance",
+  "session": "15503",
+  "origin": "expert",
+  "gap": 0.21428571428571427
+ },
+ "fin_09": {
+  "domain": "finance",
+  "session": "15503",
+  "origin": "expert",
+  "gap": 0.025974025974025983
+ },
+ "fin_10": {
+  "domain": "finance",
+  "session": "18042",
+  "origin": "expert",
+  "gap": 0.012658227848101278
+ },
+ "fin_11": {
+  "domain": "finance",
+  "session": "18042",
+  "origin": "expert",
+  "gap": -0.10526315789473684
+ },
+ "fin_12": {
+  "domain": "finance",
+  "session": "18042",
+  "origin": "expert",
+  "gap": 0.0
+ },
+ "fin_13": {
+  "domain": "finance",
+  "session": "18681",
+  "origin": "expert",
+  "gap": -0.09090909090909094
+ },
+ "fin_14": {
+  "domain": "finance",
+  "session": "18681",
+  "origin": "expert",
+  "gap": 0.12195121951219517
+ },
+ "fin_15": {
+  "domain": "finance",
+  "session": "19017",
+  "origin": "expert",
+  "gap": 0.008928571428571425
+ },
+ "fin_16": {
+  "domain": "finance",
+  "session": "19017",
+  "origin": "expert",
+  "gap": 0.0
+ },
+ "fin_17": {
+  "domain": "finance",
+  "session": "18958",
+  "origin": "expert",
+  "gap": 0.0
+ },
+ "fin_18": {
+  "domain": "finance",
+  "session": "18958",
+  "origin": "expert",
+  "gap": 0.027522935779816515
+ },
+ "fin_19": {
+  "domain": "finance",
+  "session": "19128",
+  "origin": "expert",
+  "gap": -0.45070422535211263
+ },
+ "fin_20": {
+  "domain": "finance",
+  "session": "19128",
+  "origin": "expert",
+  "gap": -0.031746031746031744
+ },
+ "fin_21": {
+  "domain": "finance",
+  "session": "15503",
+  "origin": "expert",
+  "gap": 0.06944444444444445
+ },
+ "fin_22": {
+  "domain": "finance",
+  "session": "18042",
+  "origin": "expert",
+  "gap": -0.03797468354430379
+ },
+ "med_01": {
+  "domain": "medical",
+  "session": "7702",
+  "origin": "expert",
+  "gap": -0.06557377049180327
+ },
+ "med_02": {
+  "domain": "medical",
+  "session": "7702",
+  "origin": "expert",
+  "gap": 0.041666666666666685
+ },
+ "med_03": {
+  "domain": "medical",
+  "session": "18502",
+  "origin": "expert",
+  "gap": -0.037500000000000006
+ },
+ "med_04": {
+  "domain": "medical",
+  "session": "18502",
+  "origin": "expert",
+  "gap": -0.034883720930232565
+ },
+ "med_05": {
+  "domain": "medical",
+  "session": "18506",
+  "origin": "expert",
+  "gap": -0.14851485148514854
+ },
+ "med_06": {
+  "domain": "medical",
+  "session": "18506",
+  "origin": "expert",
+  "gap": 0.10909090909090907
+ },
+ "med_07": {
+  "domain": "medical",
+  "session": "18506",
+  "origin": "expert",
+  "gap": 0.0891089108910891
+ },
+ "med_08": {
+  "domain": "medical",
+  "session": "19510",
+  "origin": "expert",
+  "gap": -0.08641975308641975
+ },
+ "med_09": {
+  "domain": "medical",
+  "session": "19510",
+  "origin": "expert",
+  "gap": 0.0
+ },
+ "med_10": {
+  "domain": "medical",
+  "session": "19510",
+  "origin": "expert",
+  "gap": 0.014705882352941152
+ },
+ "med_11": {
+  "domain": "medical",
+  "session": "19548",
+  "origin": "expert",
+  "gap": -0.01980198019801982
+ },
+ "med_12": {
+  "domain": "medical",
+  "session": "19548",
+  "origin": "expert",
+  "gap": 0.06818181818181818
+ },
+ "med_13": {
+  "domain": "medical",
+  "session": "19548",
+  "origin": "expert",
+  "gap": -0.07446808510638298
+ },
+ "med_14": {
+  "domain": "medical",
+  "session": "18465",
+  "origin": "expert",
+  "gap": 0.0
+ },
+ "med_15": {
+  "domain": "medical",
+  "session": "18465",
+  "origin": "expert",
+  "gap": -0.15841584158415842
+ },
+ "med_16": {
+  "domain": "medical",
+  "session": "18604",
+  "origin": "expert",
+  "gap": -0.03614457831325302
+ },
+ "med_17": {
+  "domain": "medical",
+  "session": "18604",
+  "origin": "expert",
+  "gap": 0.07692307692307693
+ },
+ "med_18": {
+  "domain": "medical",
+  "session": "19604",
+  "origin": "expert",
+  "gap": -0.2096774193548387
+ },
+ "med_19": {
+  "domain": "medical",
+  "session": "19604",
+  "origin": "expert",
+  "gap": -0.0736842105263158
+ },
+ "med_20": {
+  "domain": "medical",
+  "session": "19793",
+  "origin": "expert",
+  "gap": -0.1538461538461538
+ },
+ "med_21": {
+  "domain": "medical",
+  "session": "18257",
+  "origin": "expert",
+  "gap": 0.14754098360655737
+ }
+}

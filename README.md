@@ -12,7 +12,7 @@ corpus quality, retrieval utility, and knowledge novelty.
 |---|---|
 | `sample_qa/` | **200 corpus pairs** — 25 per condition per domain, eight files |
 | `eval_questions/` | **10 evaluation questions** with their reference answers |
-| `verdicts/` | Per-item judge verdicts for every instrument, with the id maps that attach each verdict to a model, domain, question, and condition |
+| `verdicts/` | Per-item judge verdicts for every instrument, with the id maps that attach each verdict to a model, domain, question, and condition. The `*_final` files hold the verdicts behind every number in the current version |
 | `code/` | The scripts that produce every number and figure in the paper |
 | `prompts/` | The judge and closed-book prompts, verbatim |
 
@@ -53,18 +53,50 @@ content.
 The separation is also how the judging ran. No judge saw which model or
 condition produced an answer.
 
+## Final verdict tables
+
+Five files in `verdicts/` hold the verdicts behind every number in the current
+version of the paper. They carry ids, labels, and scores only, no text.
+
+| File | One row per | Used for |
+|---|---|---|
+| `retrieval_final.jsonl` | answer: model, question id, condition, label from each judge | retrieval accuracy (§6) |
+| `questions.json` | question: domain, session, expert or model-written, wording gap | session resampling and the wording filter |
+| `novelty_final.jsonl` | corpus pair: condition, domain, session, the three verdicts of each judge | novelty (§7) |
+| `core_facts_final.jsonl` | core fact × condition: found in the source session, found in the retrieved pairs, per judge | core facts (§8) |
+| `quality_final.jsonl` | sampled pair: condition, domain, session, scores of the four LLM judges and the domain experts | quality scores (§5) |
+
+In 27 sessions, a fact-check step after Phase 2, which the design leaves off,
+had run on Exp 0 alone and removed 152 pairs. We restored them. The 29 questions
+whose retrieved Exp 0 pairs changed were rejudged in every condition in a later
+round (`"round": "restored"`, judged by `gpt-5.6-sol` and `claude-sonnet-5-5`).
+The other retrieval files in `verdicts/` are the original rounds and stay for
+reference.
+
 ## Reproducing the numbers
 
 ```
-python code/primary_analysis.py     # equivalence tests, all nine contrasts
-python code/aggregate_novelty_cross.py
-python code/recall_at_k.py
-python code/make_figures.py
+python code/reproduce_retrieval.py   # runs from this package alone
 ```
 
-The scripts read the internal layout described in `MANIFEST.md`. Paths that
-point at the full corpora will not resolve from this package alone; the
-verdict files are what make the analysis reproducible here.
+`reproduce_retrieval.py` needs only NumPy and the two files above. It prints the
+mean accuracy per condition, the stage contrasts with their session-resampled
+intervals and p-values, the wording-filter threshold, and the filtered contrasts,
+as reported in the paper.
+
+The other numbers come from these scripts:
+
+```
+python code/v032_numbers.py          # retrieval, corpus statistics, wording filter
+python code/v032_novelty.py          # novelty
+python code/v032_facts.py            # core facts
+python code/quality_session_ci.py    # quality-score intervals
+python code/cost_paper_sessions.py   # cost per session
+```
+
+They read the internal layout described in `MANIFEST.md`. Paths that point at
+the full corpora will not resolve from this package alone; the verdict files are
+what make the analysis reproducible here.
 
 ## Terms
 

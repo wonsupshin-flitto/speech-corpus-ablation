@@ -46,7 +46,10 @@ SC = {"correct": 1.0, "partial": 0.5, "incorrect": 0.0}
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--map", required=True)
-    ap.add_argument("--score-dir", required=True)
+    ap.add_argument("--score-dir", required=True,
+                    help="쉼표로 여러 개. --map 과 같은 순서")
+    ap.add_argument("--keep-questions", default="",
+                    help="이 파일의 질문 id 만 사용 (주분석 중립 문항)")
     ap.add_argument("--questions", required=True)
     ap.add_argument("--conditions", default="exp0,exp1_1,exp1_2,exp2")
     ap.add_argument("--baseline", default="exp0")
@@ -57,14 +60,27 @@ def main() -> None:
     import statsmodels.formula.api as smf
 
     conds = [c.strip() for c in args.conditions.split(",") if c.strip()]
-    cmap = json.load(open(args.map, encoding="utf-8"))
-    judges = [json.load(open(f, encoding="utf-8"))
-              for f in sorted(glob.glob(os.path.join(args.score_dir, "*.json")))]
+    maps = [m.strip() for m in args.map.split(",") if m.strip()]
+    dirs = [d.strip() for d in args.score_dir.split(",") if d.strip()]
+    cmap, judges = {}, []
+    for mi, (mp, sd) in enumerate(zip(maps, dirs)):
+        for k, v in json.load(open(mp, encoding="utf-8")).items():
+            cmap[f"{mi}:{k}"] = v
+        js = [json.load(open(f, encoding="utf-8"))
+              for f in sorted(glob.glob(os.path.join(sd, "*.json")))]
+        for ji, j in enumerate(js):
+            while len(judges) <= ji: judges.append({})
+            judges[ji].update({f"{mi}:{k}": v for k, v in j.items()})
+    keep = None
+    if args.keep_questions:
+        keep = {l.split()[0].strip() for l in open(args.keep_questions) if l.strip()}
     qmeta = {q["id"]: q for q in
              (json.loads(l) for l in open(args.questions, encoding="utf-8") if l.strip())}
 
     rows = []
     for jid, c in cmap.items():
+        if keep is not None and c["qid"] not in keep:
+            continue
         if c["cond"] not in conds:
             continue
         vs = [SC[j[jid]] for j in judges if jid in j and j[jid] in SC]
@@ -86,11 +102,14 @@ def main() -> None:
           f"모델 {df['model'].nunique()}")
 
     # 질문·모델을 variance component 로, 세션을 그룹으로. 세션이 최상위 군집이다.
+    # `re_formula="1"` 로 세션 임의절편을 **켠다.** 논문이 임의효과 셋을 넣었다고
+    # 적으므로 셋 다 추정해야 하고, 셋 다 보고해야 한다. 앞서 `"0"` 이었을 때는
+    # 세션이 군집 구조로만 쓰이고 분산이 비어 있었다.
     vc = {"question": "0 + C(qid)", "model": "0 + C(model)"}
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
         md = smf.mixedlm("score ~ C(cond)", df, groups=df["session"],
-                         vc_formula=vc, re_formula="0")
+                         vc_formula=vc, re_formula="1")
         try:
             r = md.fit(method="lbfgs", maxiter=200)
         except Exception as e:
@@ -115,8 +134,12 @@ def main() -> None:
     vcomp = list(vc_arr) if vc_arr is not None else []
     for k, v in zip(names, vcomp):
         print(f"  {k:20}{v:>10.5f}")
-    if len(vcomp) > len(names):
-        print(f"  {'session':20}{vcomp[-1]:>10.5f}")
+    # 세션은 grouping 변수라 vcomp 가 아니라 cov_re 에 들어간다.
+    cr = getattr(r, "cov_re", None)
+    import numpy as _np
+    arr = _np.asarray(cr).ravel() if cr is not None else _np.array([])
+    if arr.size:
+        print(f"  {'session':20}{float(arr[0]):>10.5f}")
     print(f"  {'잔차':20}{r.scale:>10.5f}")
 
     print("\n※ 셀 평균 요약과 부호가 같고 구간이 넓어지면, 군집을 무시했던 만큼")
