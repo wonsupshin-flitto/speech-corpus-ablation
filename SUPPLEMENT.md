@@ -64,8 +64,8 @@ that language rather than translated.
 
 In 27 sessions, a fact-check step after Phase 2, which the design leaves off,
 had run on Exp 0 alone and removed 152 pairs, 85 in medicine and 67 in finance.
-We restored them, and every retrieval and novelty result uses the restored
-corpus. The quality sample for Exp 0 was drawn before the restoration, from the
+We restored them, and every retrieval, novelty, and continued-pretraining
+result uses the restored corpus. The quality sample for Exp 0 was drawn before the restoration, from the
 other 2,663 pairs.
 
 Restoring the pairs changed the three retrieved Exp 0 pairs of 29 questions.
@@ -271,3 +271,34 @@ error rate against the in-house transcript runs from 21 to 37 percent, and its
 character error rate from 8 to 15. Korean scoring counts a whole word wrong for
 a one-character slip, so the word-level figure overstates how far the two
 transcripts sit apart.
+
+## 10. Continued pretraining
+
+**Training.** For each corpus and domain we continue pretraining Qwen3-4B-Base
+with LoRA adapters on every linear layer: rank 16, alpha 32, dropout 0.05,
+adapter weights in fp32 with bf16 autocast. Each pair becomes one text,
+`질문: {question}\n답변: {answer}`, and the loss covers the whole text. The
+learning rate is 3e-4 with a 3% warmup and cosine decay, the batch size 8, the
+maximum length 512 tokens, and training runs for 20 epochs with gradient
+checkpointing. Adapters are saved after 5, 10, and 20 epochs. Every corpus is
+trained with seeds 1337, 1338, and 1339, 24 runs in all. Training loss after
+5 epochs is 0.27 to 0.31 and after 20 epochs 0.045 to 0.056. `code/cpt_train.py`
+is the training script.
+
+**Answers.** Each trained model answers every evaluation question with no
+documents, and only the answers to its own domain's questions are scored. The
+base model answers once. `prompts/cpt_generation.md` gives the prompt and
+`code/cpt_generate.py` the generation script.
+
+**Scoring.** The core facts are those of the core-fact analysis in the paper,
+429 in all. Two judges, `claude-sonnet-5-5` and `gpt-5.6-sol`, decide for each
+core fact whether the answer states it, following
+`prompts/cpt_coverage_judge.md`. Judge inputs carry random identifiers and no
+corpus, seed, or epoch. The two versions of the same question go to different
+batches. An answer's closed-book coverage is the share of its question's core
+facts that it states, averaged over the two judges.
+
+**Reproducing the numbers.** `verdicts/cpt_coverage_final.jsonl` holds every
+verdict, and `python code/reproduce_cpt.py` reproduces Table 3 of the paper,
+the 20-epoch table in its appendix, and the checkpoint choice.
+

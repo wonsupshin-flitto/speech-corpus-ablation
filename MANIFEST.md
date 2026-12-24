@@ -12,6 +12,7 @@
 | `sample_qa/exp2_finance.jsonl` | 25 | 14 KB |
 | `sample_qa/exp2_medical.jsonl` | 25 | 16 KB |
 | `verdicts/core_facts_final.jsonl` | 1,716 | 237 KB |
+| `verdicts/cpt_coverage_final.jsonl` | 5,705 | 607 KB |
 | `verdicts/novelty_final.jsonl` | 10,847 | 3,307 KB |
 | `verdicts/novelty_map.json` | 10,695 | 973 KB |
 | `verdicts/novelty_verdicts.jsonl` | 10,695 | 726 KB |
@@ -28,10 +29,10 @@
 
 `SUPPLEMENT.md` holds the settings and checks that the paper mentions but does not report in full.
 
-`code/` holds 36 scripts:
+`code/` holds 39 scripts:
 
 ```
-aggregate_ablation.py  aggregate_novelty_cross.py  build_judge_ablation.py  build_novelty_judge.py  build_provenance.py  build_release_package.py  check_lexical_confound.py  closedbook_prompt.py  closedbook_run.py  confound_decisive.py  cost_paper_sessions.py  exp0_build_prompts.py  exp0_dropped_pairs.py  exp0_judge.py  judge_novelty.py  judge_run_ablation.py  make_figures.py  master_table.py  measure_pipeline_cost.py  merge_questions.py  mixed_effects.py  novelty_nonshared.py  primary_analysis.py  quality_session_ci.py  recall_at_k.py  reproduce_retrieval.py  select_public_release.py  session_level.py  statlib.py  tost.py  v032_build_judging.py  v032_codex.py  v032_facts.py  v032_novelty.py  v032_numbers.py  variance_decomp.py
+aggregate_ablation.py  aggregate_novelty_cross.py  build_judge_ablation.py  build_novelty_judge.py  build_provenance.py  build_release_package.py  check_lexical_confound.py  closedbook_prompt.py  closedbook_run.py  confound_decisive.py  cost_paper_sessions.py  cpt_generate.py  cpt_train.py  exp0_build_prompts.py  exp0_dropped_pairs.py  exp0_judge.py  judge_novelty.py  judge_run_ablation.py  make_figures.py  master_table.py  measure_pipeline_cost.py  merge_questions.py  mixed_effects.py  novelty_nonshared.py  primary_analysis.py  quality_session_ci.py  recall_at_k.py  reproduce_cpt.py  reproduce_retrieval.py  select_public_release.py  session_level.py  statlib.py  tost.py  v032_build_judging.py  v032_codex.py  v032_facts.py  v032_novelty.py  v032_numbers.py  variance_decomp.py
 ```
 
 ## Internal layout the scripts expect
