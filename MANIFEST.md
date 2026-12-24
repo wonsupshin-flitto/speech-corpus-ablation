@@ -26,6 +26,8 @@
 | `verdicts/retrieval_expert_sonnet.json` | 2,064 | 46 KB |
 | `verdicts/retrieval_final.jsonl` | 6,384 | 771 KB |
 
+`SUPPLEMENT.md` holds the settings and checks that the paper mentions but does not report in full.
+
 `code/` holds 36 scripts:
 
 ```

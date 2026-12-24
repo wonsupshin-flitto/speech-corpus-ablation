@@ -15,6 +15,7 @@ corpus quality, retrieval utility, and knowledge novelty.
 | `verdicts/` | Per-item judge verdicts for every instrument, with the id maps that attach each verdict to a model, domain, question, and condition. The `*_final` files hold the verdicts behind every number in the current version |
 | `code/` | The scripts that produce every number and figure in the paper |
 | `prompts/` | The judge and closed-book prompts, verbatim |
+| `SUPPLEMENT.md` | Pipeline settings and cost, the quality rubric, and the further checks the paper mentions but does not report in full |
 
 ## The samples are filtered, not random
 
